@@ -2,7 +2,6 @@
 var list=document.getElementById('list'),st=document.getElementById('status'),t=document.getElementById('t'),b=document.getElementById('b');
 var db=null;
 try{db=await claude.use('db')}catch(e){}
-if(!db){st.textContent='plz sign in to github.com to view and post messages.';return}
 var timer=setTimeout(function(){st.textContent='oops, could not load wishes (>_<) try refreshing!'},10000);
 var col=db.collection('messages');
 col.orderBy('ts','desc').limit(200).onSnapshot(function(s){
