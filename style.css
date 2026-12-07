@@ -30,8 +30,11 @@ button:disabled{opacity:.5;cursor:default}
 .box{position:relative;z-index:1;padding-top:26px}
 .divider{text-align:center;margin:20px 0 6px;font-size:1rem;opacity:.9}
 .foot{text-align:center;margin-top:34px;line-height:1.9;opacity:.9}
+.ascii{display:block;width:max-content;max-width:100%;margin:0 auto 10px;overflow:hidden;white-space:pre;text-align:left;font-family:'DejaVu Sans Mono','Segoe UI Symbol','Apple Braille',monospace;font-size:13px;line-height:1.1;color:#e79bc8}
 .msg::after{content:"🩷";position:absolute;top:-11px;right:14px;font-size:1.25rem}
-.msg:nth-child(4n+2)::after{content:"🪻"}
-.msg:nth-child(4n+3)::after{content:"🧸"}
-.msg:nth-child(4n)::after{content:"☁️"}
+.msg:nth-child(6n+2)::after{content:"🎀"}
+.msg:nth-child(6n+3)::after{content:"🪻"}
+.msg:nth-child(6n+4)::after{content:"🧸"}
+.msg:nth-child(6n+5)::after{content:"🍓"}
+.msg:nth-child(6n)::after{content:"🫧"}
 @media (prefers-reduced-motion:reduce){.pal{animation:none}}
