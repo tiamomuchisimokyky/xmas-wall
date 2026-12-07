@@ -3,72 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Send Me a Christmas Wish</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Cherry+Bomb+One&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#f1e6ff;--bg2:#ffe6f3;--card:#ffffff;--ink:#6b5590;--accent:#b98af0;--gold:#ffc2e0;--text:#6b5590;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2342;--bg2:#3d2754;--card:#3a3058;--ink:#f1e9ff;--text:#f1e9ff}}
-:root[data-theme="dark"]{--bg:#2b2342;--bg2:#3d2754;--card:#3a3058;--ink:#f1e9ff;--text:#f1e9ff}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--text);font-family:'Quicksand','Nunito','Trebuchet MS',sans-serif;font-weight:500;min-height:100vh;overflow-x:hidden}
-.sp{position:fixed;font-size:1.3rem;opacity:.7;pointer-events:none;animation:fl 6s ease-in-out infinite}
-@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(12deg)}}
-@media (prefers-reduced-motion:reduce){.sp{animation:none}}
-main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
-h1{text-align:center;font-size:2rem;margin:8px 0}
-p.sub{text-align:center;opacity:.85;margin:0 0 20px}
-.box{background:var(--card);color:var(--ink);border-radius:26px;padding:16px;box-shadow:0 8px 24px rgba(185,138,240,.25)}
-textarea{width:100%;height:90px;border:2px dashed var(--gold);border-radius:18px;padding:10px;font:inherit;background:transparent;color:inherit;resize:vertical}
-button{margin-top:10px;background:linear-gradient(135deg,#c9a0ff,#ff9fcf);color:#fff;border:0;border-radius:999px;padding:11px 24px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(255,159,207,.4)}
-button:disabled{opacity:.5;cursor:default}
-#list{display:grid;gap:12px;margin-top:22px}
-.msg{background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:22px;padding:14px 16px;box-shadow:0 4px 14px rgba(185,138,240,.18);white-space:pre-wrap;word-break:break-word}
-.msg small{display:block;opacity:.6;margin-top:6px}
-#status{text-align:center;opacity:.85;margin-top:14px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<span class="sp" style="top:8%;left:6%">✨</span><span class="sp" style="top:18%;right:8%;animation-delay:1s">💜</span><span class="sp" style="top:55%;left:4%;animation-delay:2s">❄️</span><span class="sp" style="top:70%;right:6%;animation-delay:3s">🌸</span><span class="sp" style="top:88%;left:12%;animation-delay:4s">⭐</span>
+<span class="sp" style="top:4%;left:4%">🪻</span>
+<span class="sp" style="top:6%;right:5%;animation-delay:1s">🩷</span>
+<span class="sp" style="top:46%;left:2%;animation-delay:2s">☁️</span>
+<span class="sp" style="top:52%;right:2%;animation-delay:3s">🧸</span>
+<span class="sp" style="bottom:5%;left:5%;animation-delay:4s">🪻</span>
+<span class="sp" style="bottom:6%;right:5%;animation-delay:1.5s">🩷</span>
 <main>
-<h1>🎀 Send Me a Christmas Wish 🎄</h1>
-<p class="sub">Leave a little wish for me 🌸 No name needed, it's our secret 🤫</p>
-<div class="box">
-<textarea id="t" maxlength="300" placeholder="My wish for you this Christmas is..."></textarea>
-<button id="b" disabled>Send my wish anonymously 🎁</button>
+<h1><svg class="hs" width="56" height="46" viewBox="0 0 60 50" role="img" aria-label="cute ribbon bow"><path d="M27 27 L16 46 L25 42 L29 48 L32 30 Z" fill="#ffc9e3" stroke="#ff8fc0" stroke-width="2" stroke-linejoin="round"/><path d="M33 27 L44 46 L35 42 L31 48 L28 30 Z" fill="#ffc9e3" stroke="#ff8fc0" stroke-width="2" stroke-linejoin="round"/><path d="M30 25 C16 4 1 12 5 27 C8 38 22 35 30 25 Z" fill="#ffb3d9" stroke="#ff8fc0" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 25 C44 4 59 12 55 27 C52 38 38 35 30 25 Z" fill="#ffb3d9" stroke="#ff8fc0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="14" cy="22" r="2.4" fill="#fff"/><circle cx="21" cy="28" r="2" fill="#fff"/><circle cx="46" cy="22" r="2.4" fill="#fff"/><circle cx="39" cy="28" r="2" fill="#fff"/><circle cx="30" cy="25" r="6.5" fill="#ff8fc0" stroke="#ff6fa8" stroke-width="2"/><circle cx="28" cy="23" r="1.8" fill="#fff" opacity=".8"/></svg> Send Me a Christmas Wish <svg class="hs" style="animation-delay:1.2s" width="52" height="62" viewBox="0 0 60 70" role="img" aria-label="cute christmas tree"><rect x="24" y="58" width="12" height="11" rx="4" fill="#c8955f"/><polygon points="30,17 12,36 48,36" fill="#a8e6b5" stroke="#7cc48e" stroke-width="5" stroke-linejoin="round"/><polygon points="30,26 8,48 52,48" fill="#a8e6b5" stroke="#7cc48e" stroke-width="5" stroke-linejoin="round"/><polygon points="30,36 5,60 55,60" fill="#a8e6b5" stroke="#7cc48e" stroke-width="5" stroke-linejoin="round"/><polygon points="30,2 33,9 41,10 35,15 37,23 30,19 23,23 25,15 19,10 27,9" fill="#ffe27a" stroke="#ffc94d" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22" cy="40" r="3.2" fill="#ffb3d9"/><circle cx="38" cy="41" r="3.2" fill="#d7b6ff"/><circle cx="30" cy="31" r="2.8" fill="#ffe27a"/><circle cx="23" cy="52" r="2.4" fill="#2b1a10"/><circle cx="37" cy="52" r="2.4" fill="#2b1a10"/><circle cx="23.8" cy="51.2" r=".9" fill="#fff"/><circle cx="37.8" cy="51.2" r=".9" fill="#fff"/><ellipse cx="17" cy="56" rx="3.6" ry="2.3" fill="#ff9fcf" opacity=".7"/><ellipse cx="43" cy="56" rx="3.6" ry="2.3" fill="#ff9fcf" opacity=".7"/><path d="M27 55 q3 3 6 0" stroke="#2b1a10" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></h1>
+<p class="sub">Leave a little wish for me ૮ ˶ᵔ ᵕ ᵔ˶ ა<br>No name needed, it's our secret ໒꒰ྀི๑• ༝ •๑꒱ྀི১</p>
+<div class="perch">
+<div class="pal"><div class="bub">૮ ˶ᵔ ᵕ ᵔ˶ ა</div><svg width="135" height="112" viewBox="0 0 120 100" role="img" aria-label="cute capybara"><ellipse cx="60" cy="74" rx="38" ry="23" fill="#c8955f"/><ellipse cx="42" cy="93" rx="10" ry="5.5" fill="#b8844f"/><ellipse cx="78" cy="93" rx="10" ry="5.5" fill="#b8844f"/><circle cx="29" cy="22" r="9" fill="#b8844f"/><circle cx="91" cy="22" r="9" fill="#b8844f"/><circle cx="29" cy="22" r="4.5" fill="#ffb6d9"/><circle cx="91" cy="22" r="4.5" fill="#ffb6d9"/><ellipse cx="60" cy="44" rx="37" ry="30" fill="#d4a46c"/><path d="M52 15 q-4 -8 -9 -6 M68 15 q4 -8 9 -6" stroke="#8fc98f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="12" r="4.5" fill="#b39ddb"/><circle cx="52" cy="14" r="4" fill="#c9a0ff"/><circle cx="68" cy="14" r="4" fill="#c9a0ff"/><circle cx="60" cy="8" r="3.5" fill="#c9a0ff"/><circle cx="45" cy="42" r="6.5" fill="#2b1a10"/><circle cx="75" cy="42" r="6.5" fill="#2b1a10"/><circle cx="47.5" cy="39.5" r="2.4" fill="#fff"/><circle cx="77.5" cy="39.5" r="2.4" fill="#fff"/><circle cx="43" cy="45" r="1.2" fill="#fff"/><circle cx="73" cy="45" r="1.2" fill="#fff"/><ellipse cx="60" cy="56" rx="16" ry="11" fill="#e8bf8f"/><ellipse cx="60" cy="50" rx="5.5" ry="3.8" fill="#5a3a22"/><path d="M60 54 v3 M60 57 q-4 4 -8 0 M60 57 q4 4 8 0" stroke="#5a3a22" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="54" rx="7" ry="4.5" fill="#ff9fcf" opacity=".65"/><ellipse cx="87" cy="54" rx="7" ry="4.5" fill="#ff9fcf" opacity=".65"/></svg></div>
+<div class="xo">xoxo</div>
+<div class="pal" style="animation-delay:1.4s"><div class="bub">໒꒰ྀི๑• ༝ •๑꒱ྀི১</div><svg width="115" height="112" viewBox="0 0 100 100" role="img" aria-label="cute cat"><path d="M72 84 q22 -2 16 -26 q-3 -8 -9 -2" stroke="#d9bfa8" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="76" rx="25" ry="20" fill="#fffaf0" stroke="#d9bfa8" stroke-width="2"/><ellipse cx="39" cy="93" rx="9" ry="5" fill="#fffaf0" stroke="#d9bfa8" stroke-width="2"/><ellipse cx="61" cy="93" rx="9" ry="5" fill="#fffaf0" stroke="#d9bfa8" stroke-width="2"/><polygon points="22,32 24,8 45,20" fill="#fffaf0" stroke="#d9bfa8" stroke-width="2" stroke-linejoin="round"/><polygon points="78,32 76,8 55,20" fill="#fffaf0" stroke="#d9bfa8" stroke-width="2" stroke-linejoin="round"/><polygon points="27,24 28,14 38,20" fill="#ffb6d9"/><polygon points="73,24 72,14 62,20" fill="#ffb6d9"/><ellipse cx="50" cy="46" rx="31" ry="26" fill="#fffaf0" stroke="#d9bfa8" stroke-width="2"/><ellipse cx="38" cy="47" rx="5.5" ry="6.5" fill="#3a2a50"/><ellipse cx="62" cy="47" rx="5.5" ry="6.5" fill="#3a2a50"/><circle cx="40" cy="44.5" r="2.3" fill="#fff"/><circle cx="64" cy="44.5" r="2.3" fill="#fff"/><circle cx="36.5" cy="50" r="1.1" fill="#fff"/><circle cx="60.5" cy="50" r="1.1" fill="#fff"/><ellipse cx="27" cy="56" rx="6.5" ry="4" fill="#ff9fcf" opacity=".65"/><ellipse cx="73" cy="56" rx="6.5" ry="4" fill="#ff9fcf" opacity=".65"/><polygon points="47,53 53,53 50,57" fill="#ff8fb8"/><path d="M50 57 q-4 5 -8 1 M50 57 q4 5 8 1" stroke="#4a3560" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 50 h8 M14 56 l8 -2 M86 50 h-8 M86 56 l-8 -2" stroke="#d9bfa8" stroke-width="1.4" stroke-linecap="round"/><path d="M68 22 l-9 -6 v12 z M68 22 l9 -6 v12 z" fill="#ff8fb8"/><circle cx="68" cy="22" r="3" fill="#ff6fa5"/></svg></div>
 </div>
-<div id="status">Loading messages…</div>
-<div id="list"></div>
-</main>
-<script>
-(async function(){
-var list=document.getElementById('list'),st=document.getElementById('status'),t=document.getElementById('t'),b=document.getElementById('b');
-var db=null;
-try{db=await claude.use('db')}catch(e){}
-if(!db){st.textContent='Please sign in to claude.ai to view and post messages.';return}
-var timer=setTimeout(function(){st.textContent='Could not load messages. Try refreshing.'},10000);
-var col=db.collection('messages');
-col.orderBy('ts','desc').limit(200).onSnapshot(function(s){
-clearTimeout(timer);
-st.textContent=s.empty?'No wishes yet. Be the first! ✨':'';
-list.textContent='';
-s.docs.forEach(function(d){
-var x=d.data()||{};
-var el=document.createElement('div');el.className='msg';
-el.textContent=String(x.text||'');
-var sm=document.createElement('small');
-sm.textContent=x.ts?new Date(x.ts).toLocaleDateString():'';
-el.appendChild(sm);list.appendChild(el);
-});
-},function(){clearTimeout(timer);st.textContent='Could not load messages.'});
-b.disabled=false;
-b.onclick=async function(){
-var v=t.value.trim();if(!v)return;
-b.disabled=true;
-try{await col.add({text:v.slice(0,300),ts:Date.now()});t.value=''}
-catch(e){st.textContent='Could not post. Please try again.'}
-b.disabled=false;
-};
-})();
-</script>
-</body>
-</html>
+<div class="box">
+<textarea id="t" maxlength="300" placeholder="My wish for you this Christmas is... ♡"></textarea>
+<button id="b" disabled>Send my wish anonymously (,,&gt;ヮ&lt;,,)</button>
+</div>
+<div class="divider">‧˚꒰🐾୭ ˚. ᵎᵎ ♡ ૮꒰ྀི⸝⸝&gt; . &lt;⸝⸝꒱ྀིა ♡ (,,&gt;ヮ&lt;,,)</div>
+<div id="status">Loading wishes…
