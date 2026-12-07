@@ -1,28 +1,97 @@
-(async function(){
-var list=document.getElementById('list'),st=document.getElementById('status'),t=document.getElementById('t'),b=document.getElementById('b');
-var db=null;
-try{db=await claude.use('db')}catch(e){}
-var timer=setTimeout(function(){st.textContent='oops, could not load wishes (>_<) try refreshing!'},10000);
-var col=db.collection('messages');
-col.orderBy('ts','desc').limit(200).onSnapshot(function(s){
-clearTimeout(timer);
-st.textContent=s.empty?'no wishes yet. be the first ! ‧˚꒰🐾୭ ˚. ᵎᵎ':'';
-list.textContent='';
-s.docs.forEach(function(d){
-var x=d.data()||{};
-var el=document.createElement('div');el.className='msg';
-el.textContent=String(x.text||'');
-var sm=document.createElement('small');
-sm.textContent=x.ts?'♡ '+new Date(x.ts).toLocaleDateString():'';
-el.appendChild(sm);list.appendChild(el);
-});
-},function(){clearTimeout(timer);st.textContent='oops, could not load wishes (>_<)'});
-b.disabled=false;
-b.onclick=async function(){
-var v=t.value.trim();if(!v)return;
-b.disabled=true;
-try{await col.add({text:v.slice(0,300),ts:Date.now()});t.value=''}
-catch(e){st.textContent='oops, could not send (>_<) plz try again!'}
-b.disabled=false;
-};
+(async function () {
+  const list = document.getElementById("list");
+  const status = document.getElementById("status");
+  const textInput = document.getElementById("t");
+  const sendButton = document.getElementById("b");
+
+  sendButton.disabled = true;
+
+  let db;
+  let messages;
+
+  try {
+    db = await claude.use("db");
+    messages = db.collection("messages");
+  } catch (error) {
+    console.error("Database initialization failed:", error);
+    status.textContent =
+      "oops, database could not be initialized (>_<)";
+    return;
+  }
+
+  const timeout = setTimeout(() => {
+    status.textContent =
+      "oops, could not load wishes (>_<) try refreshing!";
+  }, 10000);
+
+  messages
+    .orderBy("ts", "desc")
+    .limit(200)
+    .onSnapshot(
+      (snapshot) => {
+        clearTimeout(timeout);
+
+        if (snapshot.empty) {
+          status.textContent =
+            "no wishes yet. be the first ! ‧˚꒰🐾୭ ˚. ᵎᵎ";
+        } else {
+          status.textContent = "";
+        }
+
+        list.textContent = "";
+
+        snapshot.docs.forEach((doc) => {
+          const data = doc.data() || {};
+          const messageText = String(data.text || "").trim();
+
+          if (!messageText) return;
+
+          const message = document.createElement("div");
+          message.className = "msg";
+          message.textContent = messageText;
+
+          const date = document.createElement("small");
+
+          if (typeof data.ts === "number") {
+            date.textContent =
+              " ♡ " + new Date(data.ts).toLocaleDateString();
+          }
+
+          message.appendChild(date);
+          list.appendChild(message);
+        });
+      },
+      (error) => {
+        clearTimeout(timeout);
+        console.error("Failed to load wishes:", error);
+        status.textContent =
+          "oops, could not load wishes (>_<)";
+      }
+    );
+
+  sendButton.disabled = false;
+
+  sendButton.onclick = async function () {
+    const value = textInput.value.trim();
+
+    if (!value) return;
+
+    sendButton.disabled = true;
+
+    try {
+      await messages.add({
+        text: value.slice(0, 300),
+        ts: Date.now()
+      });
+
+      textInput.value = "";
+      status.textContent = "";
+    } catch (error) {
+      console.error("Failed to send wish:", error);
+      status.textContent =
+        "oops, could not send (>_<) plz try again!";
+    } finally {
+      sendButton.disabled = false;
+    }
+  };
 })();
