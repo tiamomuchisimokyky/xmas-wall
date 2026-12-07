@@ -34,7 +34,7 @@ button:disabled{opacity:.5;cursor:default}
 .msg::after{content:"🩷";position:absolute;top:-11px;right:14px;font-size:1.25rem}
 .msg:nth-child(6n+2)::after{content:"🎀"}
 .msg:nth-child(6n+3)::after{content:"🪻"}
-.msg:nth-child(6n+3)::after{content:"🪻"}
+.msg:nth-child(6n+3)::after{content:"☁️"}
 .msg:nth-child(6n+5)::after{content:"🍓"}
 .msg:nth-child(6n)::after{content:"🫧"}
 @media (prefers-reduced-motion:reduce){.pal{animation:none}}
