@@ -14,8 +14,7 @@
     messages = db.collection("messages");
   } catch (error) {
     console.error("database initialization failed:", error);
-    status.textContent =
-  "oops, database could not be initialized (>_<) sign in to claude.ai to send a message :CC";
+    status.textContent = "oops, database could not be initialized (>_<) sign in to claude.ai to send a message :CC";
 return;
   }
 
