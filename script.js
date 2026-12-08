@@ -1,8 +1,8 @@
 (async function () {
-  const list = document.getElementById("list");
-  const status = document.getElementById("status");
-  const textInput = document.getElementById("t");
-  const sendButton = document.getElementById("b");
+  var list = document.getElementById("list");
+  var status = document.getElementById("status");
+  var textInput = document.getElementById("t");
+  var sendButton = document.getElementById("b");
 
   sendButton.disabled = true;
 
@@ -13,10 +13,10 @@
     db = await claude.use("db");
     messages = db.collection("messages");
   } catch (error) {
-    console.error("database initialization failed:", error);
+    console.error("Database initialization failed:", error);
     status.textContent =
       "oops, database could not be initialized (>_<)";
-      "sign in to aicloud to send a message :CC" ;
+      "sign in to github.com to send a message :CC" ;
     return;
   }
 
@@ -64,8 +64,7 @@
       },
       (error) => {
         clearTimeout(timeout);
-        console.error("F
-        failed to load wishes:", error);
+        console.error("Failed to load wishes:", error);
         status.textContent =
           "oops, could not load wishes (>_<)";
       }
@@ -89,7 +88,7 @@
       textInput.value = "";
       status.textContent = "";
     } catch (error) {
-      console.error("failed to send wish:", error);
+      console.error("Failed to send wish:", error);
       status.textContent =
         "oops, could not send (>_<) plz try again!";
     } finally {
