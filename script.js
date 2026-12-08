@@ -1,4 +1,4 @@
-(async function () {
+ (async function () {
   var list = document.getElementById("list");
   var status = document.getElementById("status");
   var textInput = document.getElementById("t");
@@ -15,9 +15,8 @@
   } catch (error) {
     console.error("database initialization failed:", error);
     status.textContent =
-      "oops, database could not be initialized (>_<)";
-      "sign in to claude.ai to send a message :CC" ;
-    return;
+  "oops, database could not be initialized (>_<) sign in to claude.ai to send a message :CC";
+return;
   }
 
   const timeout = setTimeout(() => {
