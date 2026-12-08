@@ -51,3 +51,19 @@
   );
 
   sendButton.disabled = false;
+
+  sendButton.onclick = async function () {
+    var value = textInput.value.trim();
+    if (!value) return;
+    sendButton.disabled = true;
+    try {
+      await messages.add({ text: value.slice(0, 300), ts: Date.now() });
+      textInput.value = "";
+    } catch (error) {
+      console.error("Failed to send wish:", error);
+      status.textContent = "oops, could not send (>_<) plz try again!";
+    } finally {
+      sendButton.disabled = false;
+    }
+  };
+})();
