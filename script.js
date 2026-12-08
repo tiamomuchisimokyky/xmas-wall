@@ -13,10 +13,10 @@
     db = await claude.use("db");
     messages = db.collection("messages");
   } catch (error) {
-    console.error("Database initialization failed:", error);
+    console.error("database initialization failed:", error);
     status.textContent =
       "oops, database could not be initialized (>_<)";
-      "sign in to github.com to send a message :CC" ;
+      "sign in to aicloud to send a message :CC" ;
     return;
   }
 
@@ -64,7 +64,8 @@
       },
       (error) => {
         clearTimeout(timeout);
-        console.error("Failed to load wishes:", error);
+        console.error("F
+        failed to load wishes:", error);
         status.textContent =
           "oops, could not load wishes (>_<)";
       }
@@ -88,7 +89,7 @@
       textInput.value = "";
       status.textContent = "";
     } catch (error) {
-      console.error("Failed to send wish:", error);
+      console.error("failed to send wish:", error);
       status.textContent =
         "oops, could not send (>_<) plz try again!";
     } finally {
