@@ -13,10 +13,10 @@
     db = await claude.use("db");
     messages = db.collection("messages");
   } catch (error) {
-    console.error("Database initialization failed:", error);
+    console.error("database initialization failed:", error);
     status.textContent =
       "oops, database could not be initialized (>_<)";
-      "sign in to github.com to send a message :CC" ;
+      "sign in to claude.ai to send a message :CC" ;
     return;
   }
 
