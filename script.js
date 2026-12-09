@@ -3,7 +3,6 @@
   var status = document.getElementById("status");
   var textInput = document.getElementById("t");
   var sendButton = document.getElementById("b");
-  var signInMsg = "oops, you need to sign in to claude.ai to see and send wishes (>_<)";
 
   sendButton.disabled = true;
 
