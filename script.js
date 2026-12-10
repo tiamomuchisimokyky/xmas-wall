@@ -50,7 +50,7 @@ onSnapshot(
   query(messages, orderBy("ts", "desc"), limit(200)),
   function (snapshot) {
     clearTimeout(timeout);
-    status.textContent = snapshot.empty ? "no wishes yet. be the first ! ‧˚꒰🐾୭ ˚. ᵎᵎ" : "";
+    status.textContent = snapshot.empty ? "no wishes yet. be the first ! (∩˃o˂∩)♡ " : "";
     list.textContent = "";
     snapshot.docs.forEach(function (doc) {
       var data = doc.data() || {};
