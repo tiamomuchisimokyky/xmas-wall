@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GithubAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, writeBatch, increment, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCkjYJeNk8oZfH8tu6-LiXZYPQLz9CkkJA",
@@ -14,21 +14,33 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const messages = collection(db, "messages");
+const statsRef = doc(db, "stats", "wishes");
 
 const list = document.getElementById("list");
 const status = document.getElementById("status");
+const countEl = document.getElementById("count");
 const textInput = document.getElementById("t");
 const sendButton = document.getElementById("b");
 const authButton = document.getElementById("auth");
 
 let unsubscribe = null;
 
+// public counter (everyone can see this)
+onSnapshot(
+  statsRef,
+  function (snap) {
+    var n = snap.exists() ? Number(snap.data().count) || 0 : 0;
+    countEl.textContent = n + (n === 1 ? " wish" : " wishes") + " sent so far ♡";
+  },
+  function () { countEl.textContent = ""; }
+);
+
 authButton.onclick = async function () {
   try {
     if (auth.currentUser) {
       await signOut(auth);
     } else {
-      status.textContent = "opening github…";
+      status.textContent = "opening GitHub…";
       await signInWithPopup(auth, new GithubAuthProvider());
     }
   } catch (error) {
@@ -37,6 +49,7 @@ authButton.onclick = async function () {
   }
 };
 
+// only the owner loads the actual wishes
 function showWishes() {
   status.textContent = "loading wishes…";
   unsubscribe = onSnapshot(
@@ -44,8 +57,8 @@ function showWishes() {
     function (snapshot) {
       status.textContent = snapshot.empty ? "no wishes yet ‧˚꒰🐾୭ ˚. ᵎᵎ" : "";
       list.textContent = "";
-      snapshot.docs.forEach(function (doc) {
-        var data = doc.data() || {};
+      snapshot.docs.forEach(function (d) {
+        var data = d.data() || {};
         var messageText = String(data.text || "").trim();
         if (!messageText) return;
         var message = document.createElement("div");
@@ -68,7 +81,7 @@ function showWishes() {
       });
     },
     function (error) {
-      console.error("failed to load wishes:", error);
+      console.error("Failed to load wishes:", error);
       status.textContent = "oops, could not load wishes (>_<)";
     }
   );
@@ -76,7 +89,7 @@ function showWishes() {
 
 onAuthStateChanged(auth, function (user) {
   sendButton.disabled = !user;
-  authButton.textContent = user ? "sign out" : "sign in with github to send (˶˃ ᵕ ˂˶) .ᐟ.ᐟ";
+  authButton.textContent = user ? "sign out" : "sign in with GitHub to send";
 
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
   list.textContent = "";
@@ -86,29 +99,33 @@ onAuthStateChanged(auth, function (user) {
   } else if (user) {
     status.textContent = "";
   } else {
-    status.textContent = "loading wishes... ♡";
+    status.textContent = "sign in with GitHub to send a wish ♡";
   }
 });
 
+// send: saves the wish and adds 1 to the counter in one go
 sendButton.onclick = async function () {
   var user = auth.currentUser;
   var value = textInput.value.trim();
   if (!value || !user) return;
   sendButton.disabled = true;
   try {
-    await addDoc(messages, {
+    const batch = writeBatch(db);
+    batch.set(doc(messages), {
       text: value.slice(0, 300),
       ts: serverTimestamp(),
       uid: user.uid,
       name: String(user.displayName || "").slice(0, 100)
     });
+    batch.set(statsRef, { count: increment(1) }, { merge: true });
+    await batch.commit();
     textInput.value = "";
     if (user.uid !== OWNER_UID) {
-      status.textContent = "your wish was sent ! ♡ tnxxx ‧˚꒰🐾୭ ˚. ᵎᵎ";
+      status.textContent = "your wish was sent ! ♡ thank you ‧˚꒰🐾୭ ˚. ᵎᵎ";
     }
   } catch (error) {
-    console.error("failed to send wish:", error);
-    status.textContent = "oops, could not send (>_<) plz try again !";
+    console.error("Failed to send wish:", error);
+    status.textContent = "oops, could not send (>_<) plz try again!";
   } finally {
     sendButton.disabled = !auth.currentUser;
   }
