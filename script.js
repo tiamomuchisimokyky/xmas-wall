@@ -1,122 +1,89 @@
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GithubAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCkjYJeNk8oZfH8tu6-LiXZYPQLz9CkkJA",
-    authDomain: "xmas-walls-9cdba.firebaseapp.com",
-    projectId: "xmas-walls-9cdba",
-    storageBucket: "xmas-walls-9cdba.firebasestorage.app",
-    messagingSenderId: "749445501606",
-    appId: "1:749445501606:web:c8513bc117e556a065da67",
-    measurementId: "G-Y8Y58HZ5V5"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyCkjYJeNk8oZfH8tu6-LiXZYPQLz9CkkJA",
+  authDomain: "xmas-walls-9cdba.firebaseapp.com",
+  projectId: "xmas-walls-9cdba",
+  appId: "1:749445501606:web:c8513bc117e556a065da67"
+};
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const messages = collection(db, "messages");
 
-async function () {
-  var list = document.getElementById("list");
-  var status = document.getElementById("status");
-  var textInput = document.getElementById("t");
-  var sendButton = document.getElementById("b");
+const list = document.getElementById("list");
+const status = document.getElementById("status");
+const textInput = document.getElementById("t");
+const sendButton = document.getElementById("b");
+const authButton = document.getElementById("auth");
 
-  sendButton.disabled = true;
-
-  let db;
-  let messages;
-
+// sign in / out
+authButton.onclick = async function () {
   try {
-    db = await claude.use("db");
-    messages = db.collection("messages");
-  } catch (error) {
-    console.error("Database initialization failed:", error);
-    status.textContent =
-      "oops, database could not be initialized (>_<)";
-      "sign in to github.com to send a message :CC" ;
-    return;
-  }
-
-  const timeout = setTimeout(() => {
-    status.textContent =
-      "oops, could not load wishes (>_<) try refreshing!";
-  }, 10000);
-
-  messages
-    .orderBy("ts", "desc")
-    .limit(200)
-    .onSnapshot(
-      (snapshot) => {
-        clearTimeout(timeout);
-
-        if (snapshot.empty) {
-          status.textContent =
-            "no wishes yet. be the first ! ‧˚꒰🐾୭ ˚. ᵎᵎ";
-        } else {
-          status.textContent = "";
-        }
-
-        list.textContent = "";
-
-        snapshot.docs.forEach((doc) => {
-          const data = doc.data() || {};
-          const messageText = String(data.text || "").trim();
-
-          if (!messageText) return;
-
-          const message = document.createElement("div");
-          message.className = "msg";
-          message.textContent = messageText;
-
-          const date = document.createElement("small");
-
-          if (typeof data.ts === "number") {
-            date.textContent =
-              " ♡ " + new Date(data.ts).toLocaleDateString();
-          }
-
-          message.appendChild(date);
-          list.appendChild(message);
-        });
-      },
-      (error) => {
-        clearTimeout(timeout);
-        console.error("Failed to load wishes:", error);
-        status.textContent =
-          "oops, could not load wishes (>_<)";
-      }
-    );
-
-  sendButton.disabled = false;
-
-  sendButton.onclick = async function () {
-    const value = textInput.value.trim();
-
-    if (!value) return;
-
-    sendButton.disabled = true;
-
-    try {
-      await messages.add({
-        text: value.slice(0, 300),
-        ts: Date.now()
-      });
-
-      textInput.value = "";
-      status.textContent = "";
-    } catch (error) {
-      console.error("Failed to send wish:", error);
-      status.textContent =
-        "oops, could not send (>_<) plz try again!";
-    } finally {
-      sendButton.disabled = false;
+    if (auth.currentUser) {
+      await signOut(auth);
+    } else {
+      await signInWithPopup(auth, new GithubAuthProvider());
     }
-  };
-})();
+  } catch (error) {
+    console.error("Auth failed:", error);
+    status.textContent = "oops, sign in did not work (>_<) try again!";
+  }
+};
+
+onAuthStateChanged(auth, function (user) {
+  sendButton.disabled = !user;
+  authButton.textContent = user ? "sign out" : "sign in with GitHub to send";
+});
+
+// load wishes (everyone can read)
+const timeout = setTimeout(function () {
+  status.textContent = "oops, could not load wishes (>_<) try refreshing!";
+}, 10000);
+
+onSnapshot(
+  query(messages, orderBy("ts", "desc"), limit(200)),
+  function (snapshot) {
+    clearTimeout(timeout);
+    status.textContent = snapshot.empty ? "no wishes yet. be the first ! ‧˚꒰🐾୭ ˚. ᵎᵎ" : "";
+    list.textContent = "";
+    snapshot.docs.forEach(function (doc) {
+      var data = doc.data() || {};
+      var messageText = String(data.text || "").trim();
+      if (!messageText) return;
+      var message = document.createElement("div");
+      message.className = "msg";
+      message.textContent = messageText;
+      var date = document.createElement("small");
+      if (data.ts && typeof data.ts.toDate === "function") {
+        date.textContent = " ♡ " + data.ts.toDate().toLocaleDateString();
+      }
+      message.appendChild(date);
+      list.appendChild(message);
+    });
+  },
+  function (error) {
+    clearTimeout(timeout);
+    console.error("Failed to load wishes:", error);
+    status.textContent = "oops, could not load wishes (>_<)";
+  }
+);
+
+// send a wish (only when signed in)
+sendButton.onclick = async function () {
+  var value = textInput.value.trim();
+  if (!value || !auth.currentUser) return;
+  sendButton.disabled = true;
+  try {
+    await addDoc(messages, { text: value.slice(0, 300), ts: serverTimestamp() });
+    textInput.value = "";
+  } catch (error) {
+    console.error("Failed to send wish:", error);
+    status.textContent = "oops, could not send (>_<) plz try again!";
+  } finally {
+    sendButton.disabled = !auth.currentUser;
+  }
+};
