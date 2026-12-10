@@ -8,6 +8,7 @@ const firebaseConfig = {
   projectId: "xmas-walls-9cdba",
   appId: "1:749445501606:web:c8513bc117e556a065da67"
 };
+const OWNER_UID = "PASTE_YOUR_UID";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -20,7 +21,8 @@ const textInput = document.getElementById("t");
 const sendButton = document.getElementById("b");
 const authButton = document.getElementById("auth");
 
-// sign in / out
+let unsubscribe = null;
+
 authButton.onclick = async function () {
   try {
     if (auth.currentUser) {
@@ -28,7 +30,6 @@ authButton.onclick = async function () {
     } else {
       status.textContent = "opening GitHub…";
       await signInWithPopup(auth, new GithubAuthProvider());
-      status.textContent = "";
     }
   } catch (error) {
     console.error("Auth failed:", error);
@@ -36,45 +37,51 @@ authButton.onclick = async function () {
   }
 };
 
+function showWishes() {
+  status.textContent = "loading wishes…";
+  unsubscribe = onSnapshot(
+    query(messages, orderBy("ts", "desc"), limit(200)),
+    function (snapshot) {
+      status.textContent = snapshot.empty ? "no wishes yet ‧˚꒰🐾୭ ˚. ᵎᵎ" : "";
+      list.textContent = "";
+      snapshot.docs.forEach(function (doc) {
+        var data = doc.data() || {};
+        var messageText = String(data.text || "").trim();
+        if (!messageText) return;
+        var message = document.createElement("div");
+        message.className = "msg";
+        message.textContent = messageText;
+        var date = document.createElement("small");
+        if (data.ts && typeof data.ts.toDate === "function") {
+          date.textContent = " ♡ " + data.ts.toDate().toLocaleDateString();
+        }
+        message.appendChild(date);
+        list.appendChild(message);
+      });
+    },
+    function (error) {
+      console.error("Failed to load wishes:", error);
+      status.textContent = "oops, could not load wishes (>_<)";
+    }
+  );
+}
+
 onAuthStateChanged(auth, function (user) {
   sendButton.disabled = !user;
   authButton.textContent = user ? "sign out" : "sign in with GitHub to send";
+
+  if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  list.textContent = "";
+
+  if (user && user.uid === OWNER_UID) {
+    showWishes();
+  } else if (user) {
+    status.textContent = "";
+  } else {
+    status.textContent = "sign in with GitHub to send a wish ♡";
+  }
 });
 
-// load wishes (everyone can read)
-const timeout = setTimeout(function () {
-  status.textContent = "oops, could not load wishes (>_<) try refreshing!";
-}, 10000);
-
-onSnapshot(
-  query(messages, orderBy("ts", "desc"), limit(200)),
-  function (snapshot) {
-    clearTimeout(timeout);
-    status.textContent = snapshot.empty ? "no wishes yet. be the first ! (∩˃o˂∩)♡ " : "";
-    list.textContent = "";
-    snapshot.docs.forEach(function (doc) {
-      var data = doc.data() || {};
-      var messageText = String(data.text || "").trim();
-      if (!messageText) return;
-      var message = document.createElement("div");
-      message.className = "msg";
-      message.textContent = messageText;
-      var date = document.createElement("small");
-      if (data.ts && typeof data.ts.toDate === "function") {
-        date.textContent = " ♡ " + data.ts.toDate().toLocaleDateString();
-      }
-      message.appendChild(date);
-      list.appendChild(message);
-    });
-  },
-  function (error) {
-    clearTimeout(timeout);
-    console.error("failed to load wishes:", error);
-    status.textContent = "oops, could not load wishes (>_<)";
-  }
-);
-
-// send a wish (only when signed in)
 sendButton.onclick = async function () {
   var value = textInput.value.trim();
   if (!value || !auth.currentUser) return;
@@ -82,6 +89,9 @@ sendButton.onclick = async function () {
   try {
     await addDoc(messages, { text: value.slice(0, 300), ts: serverTimestamp() });
     textInput.value = "";
+    if (auth.currentUser.uid !== OWNER_UID) {
+      status.textContent = "your wish was sent ! ♡ thank you ‧˚꒰🐾୭ ˚. ᵎᵎ";
+    }
   } catch (error) {
     console.error("Failed to send wish:", error);
     status.textContent = "oops, could not send (>_<) plz try again!";
