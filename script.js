@@ -107,8 +107,8 @@ sendButton.onclick = async function () {
       status.textContent = "your wish was sent ! ♡ tnxxx ‧˚꒰🐾୭ ˚. ᵎᵎ";
     }
   } catch (error) {
-    console.error("Failed to send wish:", error);
-    status.textContent = "oops, could not send (>_<) plz try again!";
+    console.error("failed to send wish:", error);
+    status.textContent = "oops, could not send (>_<) plz try again !";
   } finally {
     sendButton.disabled = !auth.currentUser;
   }
