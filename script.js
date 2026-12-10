@@ -89,7 +89,7 @@ function showWishes() {
 
 onAuthStateChanged(auth, function (user) {
   sendButton.disabled = !user;
-  authButton.textContent = user ? "sign out" : "sign in with GitHub to send";
+  authButton.textContent = user ? "sign out" : "sign in with github to send";
 
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
   list.textContent = "";
@@ -99,7 +99,7 @@ onAuthStateChanged(auth, function (user) {
   } else if (user) {
     status.textContent = "";
   } else {
-    status.textContent = "sign in with GitHub to send a wish ♡";
+    status.textContent = "sign in with github to send a wish ♡";
   }
 });
 
