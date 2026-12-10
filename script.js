@@ -40,7 +40,7 @@ authButton.onclick = async function () {
     if (auth.currentUser) {
       await signOut(auth);
     } else {
-      status.textContent = "opening GitHub…";
+      status.textContent = "opening github…";
       await signInWithPopup(auth, new GithubAuthProvider());
     }
   } catch (error) {
@@ -89,7 +89,7 @@ function showWishes() {
 
 onAuthStateChanged(auth, function (user) {
   sendButton.disabled = !user;
-  authButton.textContent = user ? "sign out" : "sign in to send";
+  authButton.textContent = user ? "sign out" : "sign in";
 
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
   list.textContent = "";
@@ -99,7 +99,7 @@ onAuthStateChanged(auth, function (user) {
   } else if (user) {
     status.textContent = "";
   } else {
-    status.textContent = "sign in with github to send a wish ♡";
+    status.textContent = "oopsiee, u gotta sign in first xDD";
   }
 });
 
