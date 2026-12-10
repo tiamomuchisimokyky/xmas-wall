@@ -86,7 +86,7 @@ onAuthStateChanged(auth, function (user) {
   } else if (user) {
     status.textContent = "";
   } else {
-    status.textContent = "sign in with github to send a wish ♡";
+    status.textContent = "loading wishes... ♡";
   }
 });
 
