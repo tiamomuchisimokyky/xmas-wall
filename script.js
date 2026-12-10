@@ -89,7 +89,7 @@ function showWishes() {
 
 onAuthStateChanged(auth, function (user) {
   sendButton.disabled = !user;
-  authButton.textContent = user ? "sign out" : "sign in with github to send";
+  authButton.textContent = user ? "sign out" : "sign in to send";
 
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
   list.textContent = "";
