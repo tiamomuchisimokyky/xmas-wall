@@ -8,7 +8,7 @@ const firebaseConfig = {
   projectId: "xmas-walls-9cdba",
   appId: "1:749445501606:web:c8513bc117e556a065da67"
 };
-const OWNER_UID = "PASTE_YOUR_UID";
+const OWNER_UID = "TyXieTOnGASWARatO5rqwwBKLup2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -51,11 +51,19 @@ function showWishes() {
         var message = document.createElement("div");
         message.className = "msg";
         message.textContent = messageText;
+
         var date = document.createElement("small");
         if (data.ts && typeof data.ts.toDate === "function") {
           date.textContent = " ♡ " + data.ts.toDate().toLocaleDateString();
         }
         message.appendChild(date);
+
+        var from = document.createElement("small");
+        from.textContent = data.uid
+          ? " from: " + (data.name || "(no name set)") + " · id " + data.uid
+          : " from: (sender unknown, sent before names were saved)";
+        message.appendChild(from);
+
         list.appendChild(message);
       });
     },
@@ -68,7 +76,7 @@ function showWishes() {
 
 onAuthStateChanged(auth, function (user) {
   sendButton.disabled = !user;
-  authButton.textContent = user ? "sign out" : "sign in with GitHub to send";
+  authButton.textContent = user ? "sign out" : "sign in with github to send (˶˃ ᵕ ˂˶) .ᐟ.ᐟ";
 
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
   list.textContent = "";
@@ -83,13 +91,19 @@ onAuthStateChanged(auth, function (user) {
 });
 
 sendButton.onclick = async function () {
+  var user = auth.currentUser;
   var value = textInput.value.trim();
-  if (!value || !auth.currentUser) return;
+  if (!value || !user) return;
   sendButton.disabled = true;
   try {
-    await addDoc(messages, { text: value.slice(0, 300), ts: serverTimestamp() });
+    await addDoc(messages, {
+      text: value.slice(0, 300),
+      ts: serverTimestamp(),
+      uid: user.uid,
+      name: String(user.displayName || "").slice(0, 100)
+    });
     textInput.value = "";
-    if (auth.currentUser.uid !== OWNER_UID) {
+    if (user.uid !== OWNER_UID) {
       status.textContent = "your wish was sent ! ♡ thank you ‧˚꒰🐾୭ ˚. ᵎᵎ";
     }
   } catch (error) {
