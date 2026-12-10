@@ -39,3 +39,4 @@ button:disabled{opacity:.5;cursor:default}
 .msg:nth-child(6n)::after{content:"🧣"}
 @media (prefers-reduced-motion:reduce){.pal{animation:none}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#count{text-align:center;opacity:.85;margin-top:6px}
