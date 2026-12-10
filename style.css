@@ -32,10 +32,10 @@ button:disabled{opacity:.5;cursor:default}
 .foot{text-align:center;margin-top:34px;line-height:1.9;opacity:.9}
 .ascii{display:block;width:max-content;max-width:100%;margin:0 auto 10px;overflow:hidden;white-space:pre;text-align:left;font-family:'DejaVu Sans Mono','Segoe UI Symbol','Apple Braille',monospace;font-size:13px;line-height:1.1;color:#e79bc8}
 .msg::after{content:"୭ ᵎᵎ 🧁";position:absolute;top:-11px;right:14px;font-size:1.25rem}
-.msg:nth-child(6n+2)::after{content:"˚˖𓍢ִ໋🦢˚"}
-.msg:nth-child(6n+3)::after{content:"⋆˚꩜｡🪻"}
-.msg:nth-child(6n+4)::after{content:"𓍢ִ໋🌷͙֒"}
-.msg:nth-child(6n+5)::after{content:"˙ . ꒷ 🍰"}
-.msg:nth-child(6n)::after{content:"𓂃 ࣪⋆🧣˚ ༘"}
+.msg:nth-child(6n+2)::after{content:"🦢"}
+.msg:nth-child(6n+3)::after{content:"🪻"}
+.msg:nth-child(6n+4)::after{content:"🪷"}
+.msg:nth-child(6n+5)::after{content:"🍰"}
+.msg:nth-child(6n)::after{content:"🧣"}
 @media (prefers-reduced-motion:reduce){.pal{animation:none}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
