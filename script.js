@@ -104,7 +104,7 @@ sendButton.onclick = async function () {
     });
     textInput.value = "";
     if (user.uid !== OWNER_UID) {
-      status.textContent = "your wish was sent ! ♡ thank you ‧˚꒰🐾୭ ˚. ᵎᵎ";
+      status.textContent = "your wish was sent ! ♡ tnxxx ‧˚꒰🐾୭ ˚. ᵎᵎ";
     }
   } catch (error) {
     console.error("Failed to send wish:", error);
