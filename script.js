@@ -28,7 +28,7 @@ authButton.onclick = async function () {
     if (auth.currentUser) {
       await signOut(auth);
     } else {
-      status.textContent = "opening GitHub…";
+      status.textContent = "opening github…";
       await signInWithPopup(auth, new GithubAuthProvider());
     }
   } catch (error) {
@@ -68,7 +68,7 @@ function showWishes() {
       });
     },
     function (error) {
-      console.error("Failed to load wishes:", error);
+      console.error("failed to load wishes:", error);
       status.textContent = "oops, could not load wishes (>_<)";
     }
   );
@@ -86,7 +86,7 @@ onAuthStateChanged(auth, function (user) {
   } else if (user) {
     status.textContent = "";
   } else {
-    status.textContent = "sign in with GitHub to send a wish ♡";
+    status.textContent = "sign in with github to send a wish ♡";
   }
 });
 
