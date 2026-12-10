@@ -26,11 +26,13 @@ authButton.onclick = async function () {
     if (auth.currentUser) {
       await signOut(auth);
     } else {
+      status.textContent = "opening GitHub…";
       await signInWithPopup(auth, new GithubAuthProvider());
+      status.textContent = "";
     }
   } catch (error) {
     console.error("Auth failed:", error);
-    status.textContent = "oops, sign in did not work (>_<) try again!";
+    status.textContent = "sign in error: " + (error.code || error.message);
   }
 };
 
@@ -67,7 +69,7 @@ onSnapshot(
   },
   function (error) {
     clearTimeout(timeout);
-    console.error("Failed to load wishes:", error);
+    console.error("failed to load wishes:", error);
     status.textContent = "oops, could not load wishes (>_<)";
   }
 );
